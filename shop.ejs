@@ -1,0 +1,75 @@
+<%- include('./partials/header') %>
+
+<% if(success.length > 0) { %>
+    <div class="absolute top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-blue-500">
+        <span class="inline-block text-white">
+            <%= success %>
+        </span>
+    </div>
+<% } %>
+
+<div class="w-full h-screen flex items-start px-5 sm:px-10 py-10">
+    <!-- Sidebar -->
+    <div class="w-[25%] flex flex-col items-start">
+        <div class="flex items-center gap-2">
+            <h3>Sort by</h3>
+            <form action="/shop">
+                <select class="border-[1px] px-2 py-1" name="sortby" onchange="this.form.submit()" id="">
+                    <option value="popular">Popular</option>
+                    <option value="newest">Newest</option>
+                    <option value="price_asc">Price -- Low to High</option>
+                    <option value="price_desc">Price -- High to Low</option>
+                </select>
+            </form>
+        </div>
+        <div class="flex flex-col mt-10">
+            <a class="block mb-2" href="#">New Collection</a>
+           
+            <a class="block mb-2" href="#">Discounted Products</a>
+        </div>
+        <div class="mt-10 w-full">
+    <form action="/shop">
+        <label class="block mb-2 font-semibold">All Products</label>
+        <select name="category" class="border px-2 py-1 w-30%" onchange="this.form.submit()">
+            <option value="">All Products</option>
+            <option value="purse">Purse</option>
+            <option value="earings">Earrings</option>
+            <option value="dreamcatcher">Dream Catcher</option>
+            <option value="necklaces">Necklaces</option>
+            <option value="tablemat">Table Mat</option>
+        </select>
+    </form>
+</div>
+
+        <div class="mt-10">
+            <a class="block mb-2" href="#">Filter by:</a>
+            <a class="block mb-2" href="#">Availability</a>
+            <a class="block mb-2" href="#">Discount</a>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="w-[75%] h-screen overflow-auto">
+        <!-- Grid Layout for Products -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <% products.forEach(function(product){ %>
+                <div class="w-full">
+                    <div class="w-full h-52 flex items-center justify-center bg-[<%= product.bgcolor %>]">
+                        <img class="h-[12rem]" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="">
+                    </div>
+                    <div class="flex justify-between bg-[<%= product.panelcolor %>] items-center px-4 py-4 text-[<%= product.textcolor %>]">
+                        <div>
+                            <h3><%= product.name %></h3>
+                            <h4>₹ <%= product.price %></h4>
+                        </div>
+                        <a class="w-7 h-7 flex items-center justify-center rounded-full bg-white" href="/addtocart/<%= product._id %>">
+                            <i class="ri-add-line"></i>
+                        </a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<%- include('./partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('./partials/header') %>
+
+<% if (typeof error !== 'undefined' && error.length > 0) { %>
+    <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-red-500">
+        <span class="inline-block mt-1 mb-1 text-white">
+            <%= error %>
+        </span>
+    </div>
+<% } %>
+
+<div class="flex items-center justify-center min-h-screen px-4">
+    <div class="w-full max-w-md p-8 bg-white rounded-lg shadow-md">
+        <h4 class="text-2xl text-center capitalize mb-5">Login to your account</h4>
+   <form autocomplete="off" action="/users/login" method="post">
+    <!-- Hidden dummy fields to fool autofill -->
+    <input type="text" name="fakeusernameremembered" style="display:none">
+    <input type="password" name="fakepasswordremembered" style="display:none">
+
+    <input
+        class="block bg-zinc-100 w-full px-3 py-2 border border-zinc-200 rounded-md mb-3"
+        type="email"
+        placeholder="Email"
+        name="email"
+        autocomplete="new-email"
+        required>
+
+    <input
+        class="block bg-zinc-100 w-full px-3 py-2 border border-zinc-200 rounded-md mb-3"
+        type="password"
+        placeholder="Password"
+        name="password"
+        autocomplete="new-password"
+        required>
+
+    <input
+        class="px-5 block w-full rounded-full py-3 mt-2 bg-blue-500 text-white"
+        type="submit"
+        value="Login">
+</form>
+
+    </div>
+</div>
+
+<%- include('./partials/footer') %>

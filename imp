@@ -1,0 +1,6 @@
+localhost:3000/user/logout = logout
+localhost:3000/ = register and login
+/owners/admin = create cart
+/shop = main dashboard
+/users/cart = cart
+/owner/products = show all products

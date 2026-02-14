@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="font-['helvetica_now_display']">
+    <nav class="w-full flex justify-between  bg-[#F4E0E1] px-5 py-3">
+        <h3 class="text-xl text-2xl font-semibold">Sweet Dream Catcher</h3>
+        <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true %>
+        <% if(loggedin){ %>
+
+       <% } %>
+        <div class="flex gap-5">
+            <!-- Search Bar -->
+    <form action="/shop" method="GET" class="relative">
+        <input 
+            type="text" 
+            name="search"
+            placeholder="Search..."
+            class="px-3 py-1 rounded-full border border-gray-400 focus:outline-none"
+            value="<%= typeof search !== 'undefined' ? search : '' %>"
+        >
+        <button class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-600">
+            <i class="ri-search-line"></i>
+        </button>
+    </form>
+            <a href="/shop">Shop</a>
+            <a href="/cart"><i class="ri-shopping-cart-2-line text-xl"></i></a>
+            <a href="/account"> <i class="ri-user-3-line text-xl"></i></a>
+            <a class="text-red-600" href="/users/logout">Logout</a>
+        </div>
+    </nav>
+    <hr>
+
+
+
+
